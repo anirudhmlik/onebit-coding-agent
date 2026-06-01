@@ -1,0 +1,27 @@
+# ── OneBit AI Suite (BitNet llama-server + GGUF in models/chat/) ─────────────
+# Your build + model live here; the engine spawns the same server the suite uses.
+onebit_suite_root: /Users/anirudhmalik/Desktop/onebit/OneBitAI_Suite
+
+# Model: relative to onebit_suite_root, or "auto" for first *.gguf in models/chat/
+model_path: auto
+
+inference_mode: server
+server_port: 8088
+# true  = this process starts llama-server (use a free port, e.g. 8088).
+# false = connect only; run `./onebit start` first (server on server_port, usually 8080).
+manage_server: true
+
+llama_server_bin: ""
+server_cwd: ""
+server_extra_args: []
+# BitNet builds often omit --log-disable; leave false unless you know your binary supports it.
+server_log_disable: false
+
+context_len: 4096
+cpu_threads: 0
+
+db_path: clara.db
+crawl_on_start: true
+project_dir: ../../..
+
+allocate_kv_cache: false

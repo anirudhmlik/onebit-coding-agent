@@ -1,0 +1,46 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.dylib
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+epsilon-env/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Large models / weights (crucial to avoid Github size limits)
+*.gguf
+*.bin
+*.safetensors
+BitNet/
+models/
+
+# Databases and runtime files
+*.db
+*.db-shm
+*.db-wal
+*.log
+logs/
+monitor.log
+
+# IDE & Editor caches
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

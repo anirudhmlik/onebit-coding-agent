@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+STUDIO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKEND_DIR="$STUDIO_ROOT/epsilon-ide-tmp/pentesting/backend"
+VENV_DIR="$BACKEND_DIR/.venv"
+PORT="8742"
+URL="http://127.0.0.1:${PORT}"
+
+if [[ ! -d "$BACKEND_DIR" ]]; then
+  echo "ERROR: backend dir not found: $BACKEND_DIR" >&2
+  exit 1
+fi
+
+if [[ ! -f "$BACKEND_DIR/requirements.txt" ]]; then
+  echo "ERROR: requirements.txt not found in $BACKEND_DIR" >&2
+  exit 1
+fi
+
+if [[ ! -d "$VENV_DIR" ]]; then
+  echo "Creating Python venv: $VENV_DIR"
+  python3 -m venv "$VENV_DIR"
+fi
+
+echo "Installing dependencies (if needed)..."
+source "$VENV_DIR/bin/activate"
+pip install -q -U pip
+pip install -q -r "$BACKEND_DIR/requirements.txt"
+
+echo "Starting onebit_studio on $URL"
+cd "$BACKEND_DIR"
+
+python3 main.py &
+PID=$!
+
+sleep 2
+
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  open "$URL" >/dev/null 2>&1 || true
+else
+  xdg-open "$URL" >/dev/null 2>&1 || true
+fi
+
+wait "$PID"
+
